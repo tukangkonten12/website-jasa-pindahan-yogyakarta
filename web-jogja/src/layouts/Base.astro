@@ -1,0 +1,26 @@
+---
+import s from '../data/site.json';
+const { title, description } = Astro.props;
+const url = new URL(Astro.url.pathname, Astro.site);
+const wa = `https://wa.me/${s.wa}?text=${encodeURIComponent('Halo, saya mau tanya jasa pindahan di ' + s.kota)}`;
+---
+<html lang="id"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{title}</title><meta name="description" content={description}><link rel="canonical" href={url}>
+<meta property="og:title" content={title}><meta property="og:description" content={description}><meta property="og:url" content={url}>
+<link rel="sitemap" href="/sitemap-index.xml">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;700&display=swap" rel="stylesheet">
+</head><body>
+<header><a href="/"><b>Jasa Pindahan {s.kota}</b></a><nav><a href="/#layanan">Layanan</a><a href="/#tarif">Tarif</a><a href="/blog/">Blog</a></nav></header>
+<main><slot /></main>
+<footer><p>Bagian dari <a href="https://pilartransport.com">Pilar Transport</a>. Telepon {s.telepon}</p></footer>
+<a class="wa" href={wa}>Chat WhatsApp</a>
+</body></html>
+<style is:global>
+body{margin:0;font:17px/1.65 'Bricolage Grotesque',system-ui,sans-serif;color:#1f2a44;background:#fff}
+a{color:inherit}header,main,footer{max-width:760px;margin:auto;padding:16px 20px}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}nav{display:flex;gap:16px}
+h1{font-size:clamp(2rem,7vw,3.2rem);line-height:1.1}h2{margin-top:2.5em;border-bottom:4px solid #f2b705}
+footer{padding-bottom:90px}img{max-width:100%}
+.wa{position:fixed;right:16px;bottom:16px;background:#f2b705;padding:14px 22px;border-radius:40px;font-weight:700;text-decoration:none}
+</style>

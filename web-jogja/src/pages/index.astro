@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import s from '../data/site.json';
+---
+<Base title={`Jasa Pindahan ${s.kota}: Rumah, Kos, Kantor`} description={`Jasa pindahan di ${s.kota} dan sekitarnya untuk rumah, kos, dan kantor. Tanya biaya lewat WhatsApp.`}>
+<h1>Jasa pindahan {s.kota} untuk rumah, kos, dan kantor</h1>
+<p>Kirim daftar barang, alamat asal, dan tujuan lewat WhatsApp untuk minta perkiraan biaya. Area: {s.area}.</p>
+<h2 id="layanan">Layanan</h2>
+<h3>Pindahan rumah</h3><p>Angkut perabot dan kardus dari rumah lama ke rumah baru.</p>
+<h3>Pindahan kos</h3><p>Untuk mahasiswa dan pekerja dengan barang yang tidak terlalu banyak.</p>
+<h3>Pindahan kantor</h3><p>Meja, kursi, arsip, dan perangkat kerja, dijadwalkan sesuai jam kantor Anda.</p>
+<h2 id="tarif">Tarif</h2>
+<p>Biaya bergantung pada jumlah barang, jarak, lantai, akses jalan, dan kebutuhan tenaga angkut. Kirim foto barang agar perkiraannya lebih tepat.</p>
+</Base>
