@@ -17,15 +17,17 @@ const faq = [
  ['Kapan sebaiknya memesan?','Idealnya 3 sampai 7 hari sebelumnya, lebih awal untuk akhir pekan dan akhir bulan.']];
 ---
 <Base title="Jasa Pindahan Jogja: Rumah, Kos, Kantor | Pilar Transport" description="Jasa pindahan di Jogja, Sleman, dan Bantul untuk rumah, kos, apartemen, kantor, dan gudang. Estimasi gratis lewat WhatsApp.">
+<section class="hero">
 <h1>Jasa pindahan Jogja dengan armada sesuai isi rumah Anda</h1>
 <p>Kami bantu mengemas, mengangkut, dan menata barang di {s.area}, juga antarkota dari Jogja.</p>
 <p><a class="btn" href={wa}>Minta penawaran gratis</a></p>
+</section>
 <h2 id="layanan">Layanan</h2>
-{layanan.map(([j,t]) => <><h3>{j}</h3><p>{t}</p></>)}
+<div class="kisi">{layanan.map(([j,t]) => <div><h3>{j}</h3><p>{t}</p></div>)}</div>
 <h2 id="armada">Pilihan armada</h2>
 <div class="tabel"><table><tr><th>Armada</th><th>Kapasitas</th><th>Cocok untuk</th></tr>{armada.map(r => <tr>{r.map(c => <td>{c}</td>)}</tr>)}</table></div>
 <h2>Cara pesan</h2>
-<ol><li>Hubungi kami dan sebutkan lokasi serta barang.</li><li>Terima estimasi tertulis, lewat foto atau survei.</li><li>Tim datang, mengemas, dan memuat barang.</li><li>Barang diturunkan dan dicek bersama.</li></ol>
+<ol class="langkah"><li>Hubungi kami dan sebutkan lokasi serta barang.</li><li>Terima estimasi tertulis, lewat foto atau survei.</li><li>Tim datang, mengemas, dan memuat barang.</li><li>Barang diturunkan dan dicek bersama.</li></ol>
 <h2 id="faq">Tanya jawab</h2>
 {faq.map(([q,a]) => <details><summary>{q}</summary><p>{a}</p></details>)}
 </Base>
