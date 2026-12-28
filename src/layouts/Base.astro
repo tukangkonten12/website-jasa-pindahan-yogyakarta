@@ -24,6 +24,7 @@ const ld = {'@context':'https://schema.org','@type':'MovingCompany',name:'Pilar 
 <div><h3>Area layanan</h3>{s.area.split(', ').map(a => <span>{a}</span>)}</div>
 <div><h3>Kontak</h3><a href={`tel:+${s.wa}`}>{s.telepon}</a><a href="mailto:info@pilartransport.com">info@pilartransport.com</a><span>Jl. Liman Mukti Utara I No.447, Pedurungan Kidul, Semarang 50192</span></div>
 </div><div class="w hak">© {new Date().getFullYear()} Pilar Transport</div></footer>
+<a class="wa" href={wa}>Chat WhatsApp</a>
 </body></html>
 <style is:global>
 *{box-sizing:border-box}body{margin:0;font:17px/1.65 system-ui,sans-serif;color:#14202b}
@@ -47,4 +48,6 @@ summary{cursor:pointer;font-weight:700;padding:14px 0;border-top:1px solid #dde6
 footer{background:#13161b;color:#aab4bf;padding:48px 0 24px}footer a{color:#dfe6ee;text-decoration:none}footer h3{color:#fff;font-size:1rem}
 .kolom{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px}.kolom>div:not(:first-child)>*{display:block;margin-bottom:8px}
 footer .merek{color:#fff}footer .merek img{filter:brightness(0) invert(1)}.hak{border-top:1px solid #2b313a;margin-top:28px;padding-top:18px;font-size:.85rem}
+.wa{position:fixed;right:16px;bottom:16px;z-index:9;background:#1b75bb;color:#fff;border:2px solid #fff;padding:13px 22px;border-radius:40px;font-weight:700;text-decoration:none}
+footer{padding-bottom:90px}
 </style>
