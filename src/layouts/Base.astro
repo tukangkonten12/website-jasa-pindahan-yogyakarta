@@ -4,7 +4,8 @@ const { title, description } = Astro.props;
 const url = new URL(Astro.url.pathname, Astro.site);
 const wa = `https://wa.me/${s.wa}?text=${encodeURIComponent('Halo Pilar Transport, saya mau tanya biaya pindahan di Jogja')}`;
 const menu = [['/','Beranda'],['/layanan/','Layanan'],['/armada/','Armada'],['/tentang/','Tentang'],['/blog/','Blog'],['/kontak/','Kontak']];
-const ld = {'@context':'https://schema.org','@type':'MovingCompany',name:'Pilar Transport',url:Astro.site,telephone:'+'+s.wa,email:'info@pilartransport.com',address:{'@type':'PostalAddress',streetAddress:'Jl. Liman Mukti Utara I No.447, Pedurungan Kidul',addressLocality:'Semarang',postalCode:'50192',addressCountry:'ID'},areaServed:s.area.split(', ')};
+const sosmed = [['Instagram','https://www.instagram.com/pilar.transport/'],['TikTok','https://www.tiktok.com/@pilar.transport'],['Threads','https://www.threads.com/@pilar.transport'],['Google Maps','https://maps.app.goo.gl/rBLKoc5HWup3yYCg6']];
+const ld = {sameAs:sosmed.map(x=>x[1]),'@context':'https://schema.org','@type':'MovingCompany',name:'Pilar Transport',url:Astro.site,telephone:'+'+s.wa,email:'info@pilartransport.com',address:{'@type':'PostalAddress',streetAddress:'Jl. Liman Mukti Utara I No.447, Pedurungan Kidul',addressLocality:'Semarang',postalCode:'50192',addressCountry:'ID'},areaServed:s.area.split(', ')};
 ---
 <html lang="id"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#1b75bb">
@@ -22,7 +23,7 @@ const ld = {'@context':'https://schema.org','@type':'MovingCompany',name:'Pilar 
 <div><a class="merek" href="/"><img src="/logo.webp" alt="" height="34">Pilar Transport</a><p>Jasa pindahan untuk Jogja dan sekitarnya, bagian dari <a href="https://pilartransport.com">Pilar Transport</a>.</p></div>
 <div><h3>Halaman</h3>{menu.map(([h,n]) => <a href={h}>{n}</a>)}</div>
 <div><h3>Area layanan</h3>{s.area.split(', ').map(a => <span>{a}</span>)}</div>
-<div><h3>Kontak</h3><a href={`tel:+${s.wa}`}>{s.telepon}</a><a href="mailto:info@pilartransport.com">info@pilartransport.com</a><span>Jl. Liman Mukti Utara I No.447, Pedurungan Kidul, Semarang 50192</span></div>
+<div><h3>Kontak</h3><a href={`tel:+${s.wa}`}>{s.telepon}</a><a href="mailto:info@pilartransport.com">info@pilartransport.com</a><span>Kantor: Jl. Liman Mukti Utara I No.447, Pedurungan Kidul, Semarang 50192</span><span>Pool armada Jogja (bukan kantor): Jl. Sonosewu No. 1, depan Kampus UPY PGRI, Ngestiharjo, Kasihan, Bantul</span>{sosmed.map(([n,h]) => <a href={h} rel="noopener" target="_blank">{n}</a>)}</div>
 </div><div class="w hak">© {new Date().getFullYear()} Pilar Transport</div></footer>
 <a class="wa" href={wa}>Chat WhatsApp</a>
 </body></html>
