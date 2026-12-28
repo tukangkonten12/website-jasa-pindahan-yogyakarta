@@ -1,3 +1,0 @@
-User-agent: *
-Allow: /
-Sitemap: https://jasapindahanyogyakarta.my.id/sitemap-index.xml
