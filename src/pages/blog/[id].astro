@@ -5,4 +5,4 @@ export async function getStaticPaths(){ return (await getCollection('blog')).map
 const { p } = Astro.props;
 const { Content } = await render(p);
 ---
-<Base title={p.data.title} description={p.data.description}><h1>{p.data.title}</h1><Content /></Base>
+<Base title={p.data.title} description={p.data.description}><section class="w" style="max-width:760px"><h1>{p.data.title}</h1><Content /></section></Base>

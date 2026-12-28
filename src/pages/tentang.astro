@@ -1,0 +1,8 @@
+---
+import Base from '../layouts/Base.astro';
+const galeri = [['loading-barang-ke-truk','Muat barang ke truk box'],['muat-barang-terbungkus','Barang dibungkus sebelum dimuat'],['packing-kardus','Menyiapkan kardus'],['angkut-televisi','Mengangkat televisi'],['wrapping-barang-besar','Barang besar dilapisi plastik wrap'],['truk-pindahan-di-depan-rumah','Truk box di depan rumah']];
+---
+<Base title="Tentang Kami | Jasa Pindahan Jogja Pilar Transport" description="Profil Pilar Transport dan galeri pekerjaan pindahan.">
+<section class="muda"><div class="w"><h1>Tentang kami</h1><p>Pilar Transport adalah perusahaan jasa pindahan dan sewa truk dengan sopir yang berkantor di Semarang, melayani Jawa, Bali, dan Sumatera. Situs ini khusus untuk kebutuhan pindahan di Jogja.</p><p>Armada kami kelola sendiri, sehingga jadwal dan koordinasi lebih terkontrol.</p></div></section>
+<section><div class="w"><h2>Galeri pekerjaan</h2><div class="kisi">{galeri.map(([f,c]) => <figure class="kartu" style="margin:0"><img src={`/images/${f}.webp`} alt={c} loading="lazy"><div><figcaption>{c}</figcaption></div></figure>)}</div></div></section>
+</Base>

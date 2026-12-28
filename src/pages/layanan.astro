@@ -1,0 +1,8 @@
+---
+import Base from '../layouts/Base.astro';
+import { layanan } from '../data/isi.js';
+---
+<Base title="Layanan Pindahan di Jogja | Pilar Transport" description="Pindahan rumah, kos, apartemen, kantor, dan gudang di Jogja dan sekitarnya.">
+<section class="muda"><div class="w"><h1>Layanan pindahan di Jogja</h1><p>Pilih sesuai jenis tempat dan banyaknya barang.</p></div></section>
+{layanan.map(([j,t,f],i) => <section class={i%2?'muda':''}><div class="w dua"><div><h2>{j}</h2><p>{t}</p></div><img src={`/images/${f}.webp`} alt={j} loading="lazy" style={i%2?'order:-1':''}></div></section>)}
+</Base>

@@ -1,33 +1,15 @@
 ---
 import Base from '../layouts/Base.astro';
 import s from '../data/site.json';
-const wa = `https://wa.me/${s.wa}?text=${encodeURIComponent('Halo Pilar Transport, saya mau minta penawaran pindahan di Jogja')}`;
-const layanan = [
- ['Pindahan rumah','Perabot dibongkar, dikemas, diangkut, lalu ditata lagi di rumah baru.'],
- ['Pindahan kos','Barang kos di Sleman atau Depok bisa diangkut pickup atau blind van.'],
- ['Pindahan apartemen','Jadwal muat disesuaikan dengan izin pengelola dan pemakaian lift barang.'],
- ['Pindahan kantor','Bisa malam atau akhir pekan, dengan label per meja dan divisi.'],
- ['Pindahan gudang','Stok dan rak didata saat keluar dan masuk.']];
-const armada = [['Pickup','4 m³','Kos, kontrakan'],['CDE','8 m³','Rumah 1 kamar'],['CDD','15 m³','Rumah 2–3 kamar'],['CDD Long','23 m³','Rumah 3–4 kamar'],['Fuso','28 m³','Rumah besar'],['Tronton','49 m³','Gudang, antarpulau']];
-const faq = [
- ['Bagaimana minta perkiraan biaya?','Kirim alamat asal, tujuan, dan foto barang lewat WhatsApp. Untuk pindahan besar bisa dijadwalkan survei.'],
- ['Apakah packing sudah termasuk?','Tergantung paket. Paket all-in termasuk packing dan bongkar muat, paket angkut hanya pengangkutan.'],
- ['Apakah barang bisa diasuransikan?','Bisa, atas permintaan. Sampaikan saat konsultasi agar masuk penawaran.'],
- ['Bisa pindah dari Jogja ke luar kota?','Bisa, ke wilayah Jawa, Bali, dan Sumatera.'],
- ['Kapan sebaiknya memesan?','Idealnya 3 sampai 7 hari sebelumnya, lebih awal untuk akhir pekan dan akhir bulan.']];
+import { layanan } from '../data/isi.js';
 ---
-<Base title="Jasa Pindahan Jogja: Rumah, Kos, Kantor | Pilar Transport" description="Jasa pindahan di Jogja, Sleman, dan Bantul untuk rumah, kos, apartemen, kantor, dan gudang. Estimasi gratis lewat WhatsApp.">
-<section class="hero">
-<h1>Jasa pindahan Jogja dengan armada sesuai isi rumah Anda</h1>
-<p>Kami bantu mengemas, mengangkut, dan menata barang di {s.area}, juga antarkota dari Jogja.</p>
-<p><a class="btn" href={wa}>Minta penawaran gratis</a></p>
-</section>
-<h2 id="layanan">Layanan</h2>
-<div class="kisi">{layanan.map(([j,t]) => <div><h3>{j}</h3><p>{t}</p></div>)}</div>
-<h2 id="armada">Pilihan armada</h2>
-<div class="tabel"><table><tr><th>Armada</th><th>Kapasitas</th><th>Cocok untuk</th></tr>{armada.map(r => <tr>{r.map(c => <td>{c}</td>)}</tr>)}</table></div>
-<h2>Cara pesan</h2>
-<ol class="langkah"><li>Hubungi kami dan sebutkan lokasi serta barang.</li><li>Terima estimasi tertulis, lewat foto atau survei.</li><li>Tim datang, mengemas, dan memuat barang.</li><li>Barang diturunkan dan dicek bersama.</li></ol>
-<h2 id="faq">Tanya jawab</h2>
-{faq.map(([q,a]) => <details><summary>{q}</summary><p>{a}</p></details>)}
+<Base title="Jasa Pindahan Jogja: Rumah, Kos, Kantor | Pilar Transport" description="Jasa pindahan di Jogja, Sleman, dan Bantul untuk rumah, kos, dan kantor. Estimasi gratis lewat WhatsApp.">
+<section class="muda"><div class="w dua"><div>
+<h1>Jasa pindahan Jogja untuk rumah, kos, dan kantor</h1>
+<p>Kami bantu mengemas, mengangkut, dan menata kembali barang Anda di {s.area}, juga antarkota dari Jogja.</p>
+<p><a class="btn" href={`https://wa.me/${s.wa}`}>Cek biaya via WhatsApp</a> <a class="btn garis" href="/armada/">Lihat armada</a></p>
+<ul class="cip"><li>Armada sendiri</li><li>Layanan 24 jam</li><li>Jawa, Bali, Sumatera</li><li>Asuransi atas permintaan</li></ul>
+</div><img src="/images/armada-truk-box-pilar-transport.webp" alt="Truk box Pilar Transport di jalan raya" fetchpriority="high"></div></section>
+<section><div class="w"><h2>Layanan pindahan</h2><div class="kisi">{layanan.slice(0,3).map(([j,t,f]) => <article class="kartu"><img src={`/images/${f}.webp`} alt={j} loading="lazy"><div><h3>{j}</h3><p>{t}</p></div></article>)}</div><p><a href="/layanan/">Lihat semua layanan</a></p></div></section>
+<section class="muda"><div class="w dua"><img src="/images/truk-pindahan-di-depan-rumah.webp" alt="Truk pindahan di depan rumah pelanggan" loading="lazy"><div><h2>Tahu harganya sebelum tim berangkat</h2><ol><li>Sebutkan lokasi asal, tujuan, dan barang.</li><li>Terima estimasi tertulis, lewat foto atau survei.</li><li>Tim datang, mengemas, dan memuat.</li><li>Barang diturunkan dan dicek bersama.</li></ol></div></div></section>
 </Base>

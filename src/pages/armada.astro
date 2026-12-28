@@ -1,0 +1,8 @@
+---
+import Base from '../layouts/Base.astro';
+const armada = [['Pickup','4 m³','Kos, kontrakan'],['CDE','8 m³','Rumah 1 kamar'],['CDD','15 m³','Rumah 2–3 kamar'],['CDD Long','23 m³','Rumah 3–4 kamar'],['Fuso','28 m³','Rumah besar'],['Tronton','49 m³','Gudang, antarpulau']];
+---
+<Base title="Armada Pindahan Jogja: Pickup sampai Tronton | Pilar Transport" description="Kapasitas pickup, CDE, CDD, Fuso, dan Tronton untuk pindahan dari Jogja.">
+<section class="muda"><div class="w"><h1>Armada pindahan</h1><p>Pilih sesuai volume agar tidak membayar truk terlalu besar.</p></div></section>
+<section><div class="w tabel"><table><tr><th>Armada</th><th>Kapasitas</th><th>Cocok untuk</th></tr>{armada.map(r => <tr>{r.map(c => <td>{c}</td>)}</tr>)}</table></div></section>
+</Base>
