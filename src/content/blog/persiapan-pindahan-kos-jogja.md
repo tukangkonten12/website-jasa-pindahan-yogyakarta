@@ -1,7 +1,10 @@
 ---
-title: "Persiapan Pindahan Kos di Jogja"
-description: "Hal yang perlu disiapkan sebelum pindah kos di Yogyakarta agar tidak ada barang tertinggal."
+title: Persiapan Pindahan Kos di Jogja
+description: >-
+  Hal yang perlu disiapkan sebelum pindah kos di Yogyakarta agar tidak ada
+  barang tertinggal.
 date: 2026-12-28
+image: /images/wrapping-barang-besar.webp
 ---
 ## Data barang dulu
 Catat barang besar seperti kasur, lemari, dan meja. Daftar ini memudahkan perkiraan kendaraan.
