@@ -23,7 +23,7 @@ const ld = {sameAs:sosmed.map(x=>x[1]),'@context':'https://schema.org','@type':'
 <div><a class="merek" href="/"><img src="/logo.webp" alt="" height="34">Pilar Transport</a><p>Jasa pindahan untuk Jogja dan sekitarnya, bagian dari <a href="https://pilartransport.com">Pilar Transport</a>.</p></div>
 <div><h3>Halaman</h3>{menu.map(([h,n]) => <a href={h}>{n}</a>)}</div>
 <div><h3>Area layanan</h3>{s.area.split(', ').map(a => <span>{a}</span>)}</div>
-<div><h3>Kontak</h3><a href={`tel:+${s.wa}`}>{s.telepon}</a><a href="mailto:info@pilartransport.com">info@pilartransport.com</a><span>Kantor: Jl. Liman Mukti Utara I No.447, Pedurungan Kidul, Semarang 50192</span><span>Pool armada Jogja (bukan kantor): Jl. Sonosewu No. 1, depan Kampus UPY PGRI, Ngestiharjo, Kasihan, Bantul</span>{sosmed.map(([n,h]) => <a href={h} rel="noopener" target="_blank">{n}</a>)}</div>
+<div><h3>Kontak</h3><a href={`tel:+${s.wa}`}>{s.telepon}</a><a href="mailto:info@pilartransport.com">info@pilartransport.com</a><span>Pool armada Jogja (bukan kantor): Jl. Sonosewu No. 1, depan Kampus UPY PGRI, Ngestiharjo, Kasihan, Bantul</span><p class="sosmed">{sosmed.map(([n,h]) => <a href={h} rel="noopener" target="_blank" aria-label={n} title={n}><img src={`/icons/${n.toLowerCase().replace(' ','')}.svg`} alt="" width="20" height="20"></a>)}</p></div>
 </div><div class="w hak">© {new Date().getFullYear()} Pilar Transport</div></footer>
 <a class="wa" href={wa}>Chat WhatsApp</a>
 </body></html>
@@ -51,4 +51,5 @@ footer{background:#13161b;color:#aab4bf;padding:48px 0 24px}footer a{color:#dfe6
 footer .merek{color:#fff}footer .merek img{background:#fff;padding:4px;border-radius:8px;height:44px;width:auto}.hak{border-top:1px solid #2b313a;margin-top:28px;padding-top:18px;font-size:.85rem}
 .wa{position:fixed;right:16px;bottom:16px;z-index:9;background:#1b75bb;color:#fff;border:2px solid #fff;padding:13px 22px;border-radius:40px;font-weight:700;text-decoration:none}
 footer{padding-bottom:90px}
+.sosmed{display:flex;gap:12px}.sosmed a{display:grid;place-items:center;width:42px;height:42px;border:1px solid #3a424d;border-radius:50%}.sosmed img{filter:invert(1)}
 </style>
