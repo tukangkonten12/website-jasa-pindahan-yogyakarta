@@ -4,6 +4,7 @@ description: >-
   Panduan pindahan rumah di Jogja, dari memilah barang, cek akses jalan, memilih
   armada, sampai hal yang memengaruhi biaya.
 date: 2026-12-29
+image: /images/loading-barang-ke-truk.webp
 ---
 Pindahan rumah di Jogja lebih lancar kalau barang, akses jalan, dan armada sudah dipikirkan sejak awal. Berikut hal yang perlu disiapkan, baik Anda pindah di Sleman, Bantul, maupun dalam Kota Yogyakarta.
 
