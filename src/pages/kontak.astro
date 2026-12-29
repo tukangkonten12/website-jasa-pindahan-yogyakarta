@@ -1,9 +1,38 @@
 ---
 import Base from '../layouts/Base.astro';
 import s from '../data/site.json';
-const faq = [['Bagaimana minta perkiraan biaya?','Kirim alamat asal, tujuan, dan foto barang lewat WhatsApp.'],['Apakah packing termasuk?','Paket all-in termasuk packing dan bongkar muat, paket angkut hanya pengangkutan.'],['Kapan sebaiknya memesan?','Idealnya 3 sampai 7 hari sebelumnya.']];
+const alamat = 'Jl. Sonosewu No. 1, depan Kampus UPY PGRI, Ngestiharjo, Kasihan, Bantul';
+const peta = `https://www.google.com/maps?q=${encodeURIComponent('Jl. Sonosewu No.1, Ngestiharjo, Kasihan, Bantul')}&output=embed`;
+const info = [['Pool armada Jogja',alamat],['Jam kerja','24 jam, setiap hari'],['Email','admin.pilartransport@gmail.com'],['WhatsApp dan telepon',s.telepon]];
 ---
-<Base title="Kontak Jasa Pindahan Jogja | Pilar Transport" description="Hubungi Pilar Transport lewat WhatsApp atau telepon untuk pindahan di Jogja.">
-<section class="muda"><div class="w"><h1>Hubungi kami</h1><p>WhatsApp dan telepon: <a href={`https://wa.me/${s.wa}`}>{s.telepon}</a></p><p>Area layanan: {s.area}.</p><p>Tim dan pool armada Jogja: Jl. Sonosewu No. 1, depan Kampus UPY PGRI, Ngestiharjo, Kasihan, Bantul. Lokasi ini bukan kantor; kantor kami di Semarang.</p></div></section>
-<section><div class="w"><h2>Tanya jawab</h2>{faq.map(([q,a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div></section>
+<Base title="Kontak Jasa Pindahan Jogja | Pilar Transport" description="Hubungi Pilar Transport 24 jam lewat WhatsApp untuk pindahan di Jogja. Pool armada di Sonosewu, Bantul." ajak={false}>
+<div class="sampul"><div class="w dua"><div><p>Hubungi kami</p><h1>Dapatkan penawaran pindahan</h1><p>Untuk pindahan rumah, kos, kantor, atau pengiriman rutin usaha Anda.</p><a class="btn putih" href="#pesan">Kontak kami</a></div><img src="/images/tim-pilar-transport.webp" alt="Tim Pilar Transport di depan truk box" width="1400" height="788" fetchpriority="high"></div></div>
+<section><div class="w info">{info.map(([j,t]) => <div><h3>{j}</h3><p>{t}</p></div>)}</div></section>
+<section class="muda" id="pesan"><div class="w"><h2 style="text-align:center">Kirim pesan</h2><div class="dua"><div><iframe src={peta} title="Peta pool armada Pilar Transport Jogja" loading="lazy"></iframe><p><a href="https://maps.app.goo.gl/rBLKoc5HWup3yYCg6" target="_blank" rel="noopener">Buka di Google Maps</a></p></div>
+<form id="form" data-wa={s.wa}>
+<label>Nama<input name="Nama" required></label>
+<label>Alamat asal<input name="Asal" required></label>
+<label>Alamat tujuan<input name="Tujuan" required></label>
+<label>Tanggal pindah<input type="date" name="Tanggal"></label>
+<label>Daftar barang atau pesan<textarea name="Pesan" rows="4" required></textarea></label>
+<button class="btn" type="submit">Kirim lewat WhatsApp</button></form></div></div></section>
+<section><div class="w"><div class="penutup"><h2>Lebih suka bicara langsung?</h2><p>CS kami siap 24 jam.</p><a class="btn" href={`tel:+${s.wa}`}>Telepon {s.telepon}</a></div></div></section>
 </Base>
+<script>
+const form = document.getElementById('form');
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  const isi = [...new FormData(form)].filter(([,v]) => v).map(([k,v]) => `${k}: ${v}`).join('\n');
+  location.href = `https://wa.me/${form.dataset.wa}?text=${encodeURIComponent('Halo Pilar Transport, saya mau minta penawaran pindahan.\n' + isi)}`;
+});
+</script>
+<style>
+.sampul{background:#0d2c47;color:#fff;padding:56px 0}.sampul img{width:100%;height:auto;aspect-ratio:16/9}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;text-align:center}
+.info div{border-top:4px solid #1b75bb;border-radius:10px;box-shadow:0 8px 28px rgba(13,44,71,.1);padding:8px 16px;overflow-wrap:anywhere}
+iframe{width:100%;height:440px;border:0;border-radius:12px}
+label{display:block;font-weight:600;margin-bottom:12px}
+input,textarea{display:block;width:100%;font:inherit;font-weight:400;padding:10px;border:1px solid #c5d3df;border-radius:8px;margin-top:4px}
+button{border:0;font:inherit;font-weight:700;cursor:pointer}
+.penutup{text-align:center;color:#fff;border-radius:14px;padding:64px 24px;background:linear-gradient(rgba(8,38,64,.82),rgba(8,38,64,.82)),url('/images/truk-pindahan-di-depan-rumah.webp') center/cover}
+</style>
