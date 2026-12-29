@@ -1,8 +1,39 @@
 ---
+import fs from 'node:fs';
 import Base from '../layouts/Base.astro';
-const armada = [['Pickup','4 m³','Kos, kontrakan'],['CDE','8 m³','Rumah 1 kamar'],['CDD','15 m³','Rumah 2–3 kamar'],['CDD Long','23 m³','Rumah 3–4 kamar'],['Fuso','28 m³','Rumah besar'],['Tronton','49 m³','Gudang, antarpulau']];
+import s from '../data/site.json';
+const wa = t => `https://wa.me/${s.wa}?text=${encodeURIComponent('Halo Pilar Transport, saya mau tanya ' + t + ' untuk pindahan di Jogja')}`;
+const armada = [
+ ['Pickup','pickup','4 m³','Barang kos atau kontrakan kecil.'],
+ ['CDE','cde','8 m³','Isi rumah 1 kamar atau kiriman usaha kecil.'],
+ ['CDD','cdd','15 m³','Isi rumah 2–3 kamar.'],
+ ['CDD Long','cdd-long','23 m³','Rumah 3–4 kamar atau barang yang panjang.'],
+ ['Fuso','fuso','28 m³','Rumah besar, kantor, atau stok usaha.'],
+ ['Fuso Wingbox','fuso-wingbox',null,'Muatan usaha yang perlu dibongkar muat dari samping.'],
+ ['Tronton','tronton','49 m³','Gudang dan muatan besar antarpulau.']];
+const foto = f => fs.existsSync(`public/armada/${f}.webp`) ? `/armada/${f}.webp` : null;
 ---
-<Base title="Armada Pindahan Jogja: Pickup sampai Tronton | Pilar Transport" description="Kapasitas pickup, CDE, CDD, Fuso, dan Tronton untuk pindahan dari Jogja.">
-<section class="muda"><div class="w"><h1>Armada pindahan</h1><p>Pilih sesuai volume agar tidak membayar truk terlalu besar.</p></div></section>
-<section><div class="w tabel"><table><tr><th>Armada</th><th>Kapasitas</th><th>Cocok untuk</th></tr>{armada.map(r => <tr>{r.map(c => <td>{c}</td>)}</tr>)}</table></div></section>
+<Base title="Armada Pindahan Jogja: Pickup sampai Tronton | Pilar Transport" description="Pilihan truk untuk pindahan dari Jogja: pickup, CDE, CDD, CDD Long, Fuso, dan Tronton." ajak={false}>
+<div class="sampul"><div class="w"><p>Armada kami</p><h1>Pastikan unit sesuai kebutuhan</h1><p>Pilih truk menurut volume barang agar tidak membayar ruang yang tidak terpakai.</p><a class="btn" href={wa('pilihan armada')}>Bantu pilihkan armada</a></div></div>
+<div class="gelap"><div class="w"><h2>Armada</h2><p class="sub">Unit truk sesuai kebutuhan Anda. Foto adalah ilustrasi jenis unit.</p>
+<div class="unit">{armada.map(([n,f,v,t]) => <article>
+<div class="gambar">{foto(f) ? <img src={foto(f)} alt={`Truk ${n}`} loading="lazy"> : <div class="angka"><b>{v}</b><span>{n}</span></div>}</div>
+<div class="teks"><h3>{n}</h3><p>{t} {v ? `Volume sekitar ${v}.` : 'Kapasitas tanyakan ke CS.'}</p><a href={wa('armada ' + n)}>Tanya harga →</a></div></article>)}</div>
+</div></div>
+<section><div class="w"><div class="penutup"><h2>Belum yakin pilih unit yang mana?</h2><p>Kirim foto barang, CS kami bantu rekomendasikan.</p><a class="btn" href={wa('rekomendasi armada')}>Konsultasi sekarang</a></div></div></section>
 </Base>
+<style>
+.sampul{min-height:440px;display:flex;align-items:center;color:#fff;background:linear-gradient(90deg,rgba(8,38,64,.92),rgba(8,38,64,.35)),url('/images/armada-truk-box-pilar-transport.webp') center 62%/cover}
+.sampul .w{width:100%}.sampul h1{max-width:14ch}
+.gelap{background:#13161b;color:#fff;padding:56px 0;text-align:center}.sub{color:#aab4bf;margin-bottom:36px}
+.unit{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;text-align:left}
+.unit article{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+.unit article:nth-child(odd) .gambar{order:2}.unit article:nth-child(odd) .teks{text-align:right}
+.gambar{aspect-ratio:1;background:#fff;border-radius:14px;overflow:hidden;border-bottom:8px solid #1b75bb}
+.gambar img{width:100%;height:100%;object-fit:contain}
+.angka{height:100%;display:grid;place-content:center;text-align:center;color:#1b75bb}.angka b{font-size:2.6rem}.angka span{color:#14202b;font-weight:700}
+.teks h3{margin-top:0;font-size:1.4rem}.teks a{color:#7fc0f2}
+.penutup{text-align:center;color:#fff;border-radius:14px;padding:72px 24px;background:linear-gradient(rgba(8,38,64,.82),rgba(8,38,64,.82)),url('/images/truk-pindahan-di-depan-rumah.webp') center/cover}
+@media(max-width:900px){.unit{grid-template-columns:1fr}}
+@media(max-width:480px){.unit article{grid-template-columns:1fr}.unit article:nth-child(odd) .gambar{order:0}.unit article:nth-child(odd) .teks{text-align:left}}
+</style>
