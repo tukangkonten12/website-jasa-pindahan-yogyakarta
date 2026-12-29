@@ -13,4 +13,5 @@ content:
       - { name: title, label: Judul, type: string, required: true }
       - { name: description, label: Ringkasan, type: string, required: true }
       - { name: date, label: Tanggal, type: date, required: true }
+      - { name: image, label: Foto sampul, type: image }
       - { name: body, label: Isi, type: rich-text }
