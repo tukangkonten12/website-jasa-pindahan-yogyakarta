@@ -1,0 +1,16 @@
+media:
+  input: public/images
+  output: /images
+content:
+  - name: blog
+    label: Artikel
+    type: collection
+    path: src/content/blog
+    filename: '{primary}.md'
+    view:
+      primary: title
+    fields:
+      - { name: title, label: Judul, type: string, required: true }
+      - { name: description, label: Ringkasan, type: string, required: true }
+      - { name: date, label: Tanggal, type: date, required: true }
+      - { name: body, label: Isi, type: rich-text }
