@@ -2,21 +2,32 @@
 import { getCollection } from 'astro:content';
 const { halaman = 1 } = Astro.props;
 const posts = (await getCollection('blog')).sort((a,b)=>b.data.date-a.data.date);
-const total = Math.max(1, Math.ceil(posts.length / 9));
-const foto = p => p.data.image || p.body?.match(/!\[[^\]]*\]\(([^)\s]+)/)?.[1] || '/images/armada-truk-box-pilar-transport.webp';
+const total = Math.max(1, Math.ceil(posts.length / 13));
 const link = n => n === 1 ? '/blog/' : `/blog/halaman/${n}/`;
+const tgl = d => d.toLocaleDateString('id-ID', {day:'numeric', month:'long', year:'numeric', timeZone:'UTC'});
+const menit = p => Math.max(1, Math.ceil((p.body || '').split(/\s+/).length / 200));
+const panduan = [['Layanan pindahan','Rumah, kos, apartemen, kantor, dan gudang.','/layanan/'],['Memilih armada','Kapasitas pickup sampai tronton.','/armada/'],['Minta penawaran','Data yang perlu dikirim ke CS.','/kontak/'],['Tentang tim kami','Cara kerja dan galeri pekerjaan.','/tentang/']];
 ---
-<section><div class="w"><h1>Tips pindahan</h1>
-<div class="artikel">{posts.slice((halaman-1)*9, halaman*9).map(p => <a href={`/blog/${p.id}/`}><img src={foto(p)} alt={p.data.title} loading="lazy"><h2>{p.data.title}</h2></a>)}</div>
-{total > 1 && <p class="nomor">{Array.from({length: total}, (_, i) => <a href={link(i+1)} aria-current={i+1===halaman ? 'page' : undefined}>{i+1}</a>)}</p>}
-</div></section>
+<div class="jejak"><div class="w"><a href="/">Beranda</a> / Blog</div></div>
+<div class="w kepala"><p class="label">BLOG</p><h1>Panduan pindahan di Jogja dan sekitarnya</h1><p>{posts.length} artikel soal persiapan, packing, armada, dan biaya pindahan.</p></div>
+<div class="garis-atas"><div class="w"><p><b>Mencari layanan, bukan hanya membaca artikel?</b></p><p><a href="/layanan/">Jasa pindahan Jogja</a> &nbsp; <a href="/armada/">Pilihan armada</a></p></div></div>
+<div class="garis-atas"><div class="w"><p class="label">PILIHAN PANDUAN</p><h2>Mulai dari kebutuhan pindahan Anda</h2>
+<div class="pandu">{panduan.map(([j,t,h]) => <a class="kotak" href={h}><h3>{j}</h3><p>{t}</p></a>)}</div></div></div>
+<div class="daftar"><div class="w">
+<div class="artikel">{posts.slice((halaman-1)*13, halaman*13).map(p => <a class="kotak" href={`/blog/${p.id}/`}><small>{tgl(p.data.date)} · {menit(p)} menit baca</small><h2>{p.data.title}</h2><p>{p.data.description}</p></a>)}</div>
+<div class="nomor">{halaman > 1 ? <a href={link(halaman-1)}>← Sebelumnya</a> : <span></span>}<span>Halaman {halaman} dari {total}</span>{halaman < total ? <a href={link(halaman+1)}>Berikutnya →</a> : <span></span>}</div>
+</div></div>
 <style>
-.artikel{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.artikel a{border:1px solid #dde6ee;border-radius:12px;overflow:hidden;text-decoration:none;color:#14202b}
-.artikel img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
-.artikel h2{font-size:1.1rem;margin:0;padding:14px 16px}
-.nomor{display:flex;gap:10px;justify-content:center;margin-top:28px}.nomor a{padding:6px 14px;border:1px solid #1b75bb;border-radius:8px;text-decoration:none}
-.nomor a[aria-current]{background:#1b75bb;color:#fff}
-@media(max-width:800px){.artikel{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:520px){.artikel{grid-template-columns:1fr}}
+.jejak{background:#f6f8fa;border-bottom:1px solid #dde3e9;padding:12px 0;font-size:.9rem}.jejak a{text-decoration:none}
+.kepala{padding-block:48px 32px}.kepala h1{max-width:16ch}
+.label{color:#1b75bb;font-weight:700;font-size:.8rem;letter-spacing:.08em;margin:0 0 8px}
+.garis-atas{border-top:1px solid #dde3e9;padding:28px 0}
+.kotak{display:block;background:#fff;border:1px solid #dde3e9;border-radius:12px;padding:20px;text-decoration:none;color:#14202b}
+.kotak h2,.kotak h3{font-size:1.1rem;line-height:1.4;margin:6px 0}.kotak p,.kotak small{color:#5b6773;font-size:.9rem;margin:0}
+.pandu{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.daftar{background:#f6f8fa;border-top:1px solid #dde3e9;padding:48px 0}
+.artikel{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.artikel a:first-child{grid-column:span 2}.artikel a:first-child h2{font-size:1.5rem}
+.nomor{display:flex;justify-content:space-between;border-top:1px solid #dde3e9;margin-top:36px;padding-top:20px;font-size:.9rem}.nomor a{text-decoration:none;font-weight:700}
+@media(max-width:800px){.artikel{grid-template-columns:1fr}.artikel a:first-child{grid-column:auto}}
 </style>
