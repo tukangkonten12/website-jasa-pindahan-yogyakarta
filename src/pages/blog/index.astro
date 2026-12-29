@@ -1,9 +1,5 @@
 ---
-import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-const posts = (await getCollection('blog')).sort((a,b)=>b.data.date-a.data.date);
+import DaftarBlog from '../../components/DaftarBlog.astro';
 ---
-<Base title="Tips Pindahan di Yogyakarta" description="Artikel dan panduan pindahan rumah, kos, dan kantor di Yogyakarta.">
-<section class="w"><h1>Tips pindahan</h1>
-{posts.map(p => <article><h2><a href={`/blog/${p.id}/`}>{p.data.title}</a></h2><p>{p.data.description}</p></article>)}
-</section></Base>
+<Base title="Tips Pindahan di Jogja | Pilar Transport" description="Artikel dan panduan pindahan rumah, kos, dan kantor di Jogja."><DaftarBlog /></Base>

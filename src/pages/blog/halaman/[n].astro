@@ -1,0 +1,11 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import DaftarBlog from '../../../components/DaftarBlog.astro';
+export async function getStaticPaths(){
+  const total = Math.ceil((await getCollection('blog')).length / 9);
+  return Array.from({length: Math.max(0, total - 1)}, (_, i) => ({ params: { n: String(i + 2) } }));
+}
+const n = Number(Astro.params.n);
+---
+<Base title={`Tips Pindahan di Jogja, Halaman ${n} | Pilar Transport`} description={`Artikel pindahan di Jogja, halaman ${n}.`}><DaftarBlog halaman={n} /></Base>

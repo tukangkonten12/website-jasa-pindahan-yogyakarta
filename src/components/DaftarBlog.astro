@@ -1,0 +1,22 @@
+---
+import { getCollection } from 'astro:content';
+const { halaman = 1 } = Astro.props;
+const posts = (await getCollection('blog')).sort((a,b)=>b.data.date-a.data.date);
+const total = Math.max(1, Math.ceil(posts.length / 9));
+const foto = p => p.data.image || p.body?.match(/!\[[^\]]*\]\(([^)\s]+)/)?.[1] || '/images/armada-truk-box-pilar-transport.webp';
+const link = n => n === 1 ? '/blog/' : `/blog/halaman/${n}/`;
+---
+<section><div class="w"><h1>Tips pindahan</h1>
+<div class="artikel">{posts.slice((halaman-1)*9, halaman*9).map(p => <a href={`/blog/${p.id}/`}><img src={foto(p)} alt={p.data.title} loading="lazy"><h2>{p.data.title}</h2></a>)}</div>
+{total > 1 && <p class="nomor">{Array.from({length: total}, (_, i) => <a href={link(i+1)} aria-current={i+1===halaman ? 'page' : undefined}>{i+1}</a>)}</p>}
+</div></section>
+<style>
+.artikel{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.artikel a{border:1px solid #dde6ee;border-radius:12px;overflow:hidden;text-decoration:none;color:#14202b}
+.artikel img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.artikel h2{font-size:1.1rem;margin:0;padding:14px 16px}
+.nomor{display:flex;gap:10px;justify-content:center;margin-top:28px}.nomor a{padding:6px 14px;border:1px solid #1b75bb;border-radius:8px;text-decoration:none}
+.nomor a[aria-current]{background:#1b75bb;color:#fff}
+@media(max-width:800px){.artikel{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.artikel{grid-template-columns:1fr}}
+</style>
