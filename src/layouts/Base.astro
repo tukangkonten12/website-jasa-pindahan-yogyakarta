@@ -1,6 +1,6 @@
 ---
 import s from '../data/site.json';
-const { title, description } = Astro.props;
+const { title, description, ajak = true } = Astro.props;
 const url = new URL(Astro.url.pathname, Astro.site);
 const wa = `https://wa.me/${s.wa}?text=${encodeURIComponent('Halo Pilar Transport, saya mau tanya biaya pindahan di Jogja')}`;
 const menu = [['/','Beranda'],['/layanan/','Layanan'],['/armada/','Armada'],['/tentang/','Tentang'],['/blog/','Blog'],['/kontak/','Kontak']];
@@ -18,7 +18,7 @@ const ld = {sameAs:sosmed.map(x=>x[1]),'@context':'https://schema.org','@type':'
 <nav>{menu.map(([h,n]) => <a href={h} class={Astro.url.pathname===h?'aktif':''}>{n}</a>)}</nav>
 <a class="btn" href={wa}>Minta penawaran</a></div></header>
 <main><slot /></main>
-<section class="ajak"><div class="w"><div><h2>Siap pindahan tanpa ribet?</h2><p>Kirim daftar barang lewat WhatsApp untuk estimasi biaya gratis.</p></div><p><a class="btn putih" href={wa}>Cek biaya via WhatsApp</a> <a class="btn garis" href={`tel:+${s.wa}`}>{s.telepon}</a></p></div></section>
+{ajak && <section class="ajak"><div class="w"><div><h2>Siap pindahan tanpa ribet?</h2><p>Kirim daftar barang lewat WhatsApp untuk estimasi biaya gratis.</p></div><p><a class="btn putih" href={wa}>Cek biaya via WhatsApp</a> <a class="btn garis" href={`tel:+${s.wa}`}>{s.telepon}</a></p></div></section>}
 <footer><div class="w kolom">
 <div><a class="merek" href="/"><img src="/logo.webp" alt="" height="34">Pilar Transport</a><p>Jasa pindahan untuk Jogja dan sekitarnya, bagian dari <a href="https://pilartransport.com">Pilar Transport</a>.</p></div>
 <div><h3>Halaman</h3>{menu.map(([h,n]) => <a href={h}>{n}</a>)}</div>

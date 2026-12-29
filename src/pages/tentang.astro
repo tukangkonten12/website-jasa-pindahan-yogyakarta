@@ -1,11 +1,33 @@
 ---
 import Base from '../layouts/Base.astro';
+import s from '../data/site.json';
+const wa = `https://wa.me/${s.wa}`;
+const nilai = [['Jujur soal biaya','Penawaran ditulis jelas sebelum tim berangkat.'],['Hati-hati','Cara kemas disesuaikan dengan jenis barang.'],['Tepat jadwal','Armada sendiri membuat koordinasi lebih terkontrol.'],['Kerja tim','Kru, sopir, dan CS saling berkabar sampai serah terima.']];
 const galeri = [['loading-barang-ke-truk','Muat barang ke truk box'],['muat-barang-terbungkus','Barang dibungkus sebelum dimuat'],['packing-kardus','Menyiapkan kardus'],['angkut-televisi','Mengangkat televisi'],['wrapping-barang-besar','Barang besar dilapisi plastik wrap'],['truk-pindahan-di-depan-rumah','Truk box di depan rumah']];
+const klien = [['pangkalindo','PT Pangkalindo Cetak Kemas'],['mito','Mito Electronics'],['sci','PT Selalu Cinta Indonesia'],['cosmos','Cosmos'],['arkof','PT Aroma Kopikrim Indonesia'],['espera-satya','PT Espera Satya'],['jne','JNE Express'],['etercon','PT Etercon Pharma'],['dettol','Dettol'],['pandafood','PT Pandafood Kreasi Indonesia'],['onna','Onna']];
 ---
-<Base title="Tentang Kami | Jasa Pindahan Jogja Pilar Transport" description="Profil Pilar Transport dan galeri pekerjaan pindahan.">
-<section class="muda"><div class="w"><h1>Tentang kami</h1><p>Pilar Transport adalah perusahaan jasa pindahan dan sewa truk dengan sopir yang berkantor di Semarang, melayani Jawa, Bali, dan Sumatera. Situs ini khusus untuk kebutuhan pindahan di Jogja.</p><p>Armada kami kelola sendiri, sehingga jadwal dan koordinasi lebih terkontrol.</p></div></section>
-<section><div class="w"><p>Pilar Transport berbadan hukum PT, dengan 9+ tahun beroperasi dan 3.500+ pindahan selesai secara keseluruhan. Di Jogja kami punya tim dan pool armada di Sonosewu, Bantul.</p><h2>Siapa yang kami bantu</h2><p>Keluarga yang pindah rumah, mahasiswa dan pekerja yang pindah kos, penghuni apartemen, serta perusahaan yang memindahkan kantor atau gudang. Untuk kebutuhan usaha, kami juga menyediakan sewa truk dengan sopir.</p>
-<h2>Cara kami bekerja</h2><p>Anda menyebutkan lokasi dan barang, lalu kami menghitung volumenya lewat foto atau survei. Penawaran dikirim tertulis. Setelah disetujui, tim mengemas, memuat, mengantar, dan mengecek barang bersama Anda saat serah terima.</p>
-<h2>Paket layanan</h2><p>Paket all-in mencakup packing, bongkar muat, dan penataan. Paket angkut saja hanya pengangkutan. Rinciannya tertulis di penawaran.</p></div></section>
+<Base title="Tentang Kami | Jasa Pindahan Jogja Pilar Transport" description="Profil Pilar Transport: perusahaan jasa pindahan berbadan hukum PT dengan tim dan pool armada di Jogja." ajak={false}>
+<div class="sampul"><div class="w"><p>Armada Pilar Transport</p><h1>Kenal lebih dekat dengan kami</h1><p>Jasa pindahan dan sewa truk untuk perorangan maupun perusahaan, dari Jogja ke Jawa, Bali, dan Sumatera.</p></div></div>
+<section><div class="w dua atas"><div><h2>Tentang Pilar Transport</h2>
+<p>Pilar Transport adalah perusahaan jasa pindahan dan sewa truk dengan sopir yang berkantor pusat di Semarang.</p>
+<p>Kami membantu keluarga yang pindah rumah, mahasiswa yang pindah kos, sampai perusahaan yang memindahkan kantor atau gudang.</p>
+<p>Di Jogja, tim dan pool armada kami berada di Sonosewu, Kasihan, Bantul.</p></div>
+<div><div class="legal"><h3>Sekilas perusahaan</h3><p>Berbadan hukum PT<br>9+ tahun beroperasi<br>3.500+ pindahan selesai</p></div>
+<h3>Yang kami kerjakan</h3><ul><li>Pindahan rumah, kos, dan apartemen</li><li>Pindahan kantor dan gudang</li><li>Sewa truk dengan sopir</li></ul></div></div></section>
+<div class="w"><div class="seru"><h2>Ada pertanyaan soal pindahan Anda?</h2><a class="btn putih" href={wa}>Hubungi sekarang</a></div></div>
+<section><div class="w dua"><img src="/images/loading-barang-ke-truk.webp" alt="Tim memuat barang ke truk box" loading="lazy"><div><h2 class="bergaris">Nilai kerja kami</h2><div class="empat">{nilai.map(([j,t]) => <div><h3>{j}</h3><p>{t}</p></div>)}</div><a class="btn" href={wa}>Hubungi sekarang</a></div></div></section>
 <section class="muda"><div class="w"><h2>Galeri pekerjaan</h2><div class="kisi">{galeri.map(([f,c]) => <figure class="kartu" style="margin:0"><img src={`/images/${f}.webp`} alt={c} loading="lazy"><div><figcaption>{c}</figcaption></div></figure>)}</div></div></section>
+<section><div class="w"><h2>Klien Pilar Transport</h2><ul class="klien">{klien.map(([f,n]) => <li><img src={`/klien/${f}.webp`} alt={`Logo ${n}`} loading="lazy"></li>)}</ul></div></section>
+<section><div class="w"><div class="penutup"><h2>Siap pindah bersama kami?</h2><p>Kirim daftar barang dan rute, CS kami bantu hitungkan.</p><a class="btn" href={wa}>Minta penawaran</a></div></div></section>
 </Base>
+<style>
+.sampul{min-height:460px;display:flex;align-items:center;color:#fff;background:linear-gradient(90deg,rgba(8,38,64,.92),rgba(8,38,64,.35)),url('/images/armada-truk-box-pilar-transport.webp') center 62%/cover}
+.sampul .w{width:100%}.sampul h1{max-width:14ch}.sampul p{max-width:46ch}
+.dua.atas{align-items:start}
+.legal{background:#0d2c47;color:#fff;border-radius:14px;padding:8px 24px;margin-bottom:24px}
+.seru{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px;background:#1b75bb;color:#fff;border-radius:14px;padding:48px}.seru h2{margin:0;max-width:20ch}
+.bergaris::after{content:'';display:block;width:56px;height:3px;background:#1b75bb;margin-top:10px}
+.empat{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 24px;margin-bottom:16px}
+.penutup{text-align:center;color:#fff;border-radius:14px;padding:72px 24px;background:linear-gradient(rgba(8,38,64,.82),rgba(8,38,64,.82)),url('/images/truk-pindahan-di-depan-rumah.webp') center/cover}
+.klien{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;list-style:none;padding:0}.klien li{display:grid;place-items:center;width:170px;height:100px;padding:14px;background:#fff;border:1px solid #dde6ee;border-radius:12px}.klien img{max-width:100%;max-height:70px;width:auto;height:auto}
+</style>
