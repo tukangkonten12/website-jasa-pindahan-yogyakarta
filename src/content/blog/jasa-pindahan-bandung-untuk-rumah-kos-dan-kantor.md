@@ -18,7 +18,7 @@ Mencari jasa pindahan Bandung yang membantu dari mengemas sampai menurunkan bara
 
 Lihat rincian di halaman [layanan pindahan](/layanan/).
 
-![Petugas membungkus sofa sebelum diangkut](/images/membungkus-sofa.webp)
+![Petugas membungkus sofa sebelum diangkut](/images/wrapping-barang-besar.webp)
 
 ## Area layanan
 
