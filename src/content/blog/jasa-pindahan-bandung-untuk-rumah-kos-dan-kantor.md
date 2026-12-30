@@ -36,7 +36,7 @@ Biaya dipengaruhi jumlah barang, jarak, tanjakan dan lebar jalan, jumlah lantai,
 
 Sortir barang dan foto akses jalan menuju rumah. Baca [cara mengatasi tanjakan dan gang sempit](/blog/pindahan-rumah-di-bandung-cara-mengatasi-tanjakan-dan-gang-sempit/) serta [tips packing pindahan](/blog/packing-pindahan-bandung/).
 
-![Mengemas barang dengan bubble wrap](/images/bubble-wrap-barang.webp)
+![Mengemas barang dengan bubble wrap](/images/angkut-televisi.webp)
 
 ## Cara pesan
 
