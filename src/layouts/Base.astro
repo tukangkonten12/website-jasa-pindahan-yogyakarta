@@ -8,12 +8,12 @@ const sosmed = [['Instagram','https://www.instagram.com/pilar.transport/'],['Tik
 const ld = {sameAs:sosmed.map(x=>x[1]),'@context':'https://schema.org','@type':'MovingCompany',name:'Pilar Transport',url:Astro.site,telephone:'+'+s.wa,email:'admin.pilartransport@gmail.com',address:{'@type':'PostalAddress',streetAddress:'Jl. Liman Mukti Utara I No.447, Pedurungan Kidul',addressLocality:'Semarang',postalCode:'50192',addressCountry:'ID'},areaServed:s.area.split(', ')};
 ---
 <html lang="id"><head>
-<script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+<script is:inline async src="https://www.googletagmanager.com/gtag/js?id=GTM-KHGG4ZX9"></script>
 <script is:inline>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-  gtag('config', 'G-XXXXXXXXXX');
+  gtag('config', 'GTM-KHGG4ZX9');
 
   document.addEventListener('click', function(e){
     if (e.target.closest('a[href^="https://wa.me/"]')) gtag('event', 'klik_whatsapp');
