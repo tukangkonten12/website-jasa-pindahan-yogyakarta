@@ -8,7 +8,7 @@ image: /images/packing-kardus.webp
 ---
 Mencari jasa pindahan Bandung yang membantu dari mengemas sampai menurunkan barang? Pilar Transport melayani Kota Bandung, Cimahi, Bandung Barat, dan Kabupaten Bandung, dengan customer support 24 jam.
 
-![Truk box Pilar Transport untuk pindahan](/images/truk-box-parkir.webp)
+![Truk box Pilar Transport untuk pindahan](/images/armada-truk-box-pilar-transport.webp)
 
 ## Layanan jasa pindahan Bandung
 
